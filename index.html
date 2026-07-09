@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productivity Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  
+    <div id="dashboard" class="dashboard">
+        <header class="dashboard-header">
+            <div class="date-time">
+                <div class="date" id="currentDate">Loading date...</div>
+                <div class="time" id="currentTime">--:--:--</div>
+            </div>
+            <div class="header-controls">
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <h1 class="dashboard-title">⚡ Productivity Dashboard</h1>
+        <p class="dashboard-subtitle">Your all-in-one workspace</p>
+
+        <div class="feature-grid">
+            <div class="feature-card" data-feature="todo">
+                <div class="card-icon">
+                    <i class="fas fa-list-check"></i>
+                </div>
+                <h3>Todo List</h3>
+                <p>Manage your daily tasks</p>
+            </div>
+
+            <!-- Daily Planner Card -->
+            <div class="feature-card" data-feature="planner">
+                <div class="card-icon">
+                    <i class="fas fa-calendar-day"></i>
+                </div>
+                <h3>Daily Planner</h3>
+                <p>Plan your day hour by hour</p>
+            </div>
+
+            <div class="feature-card" data-feature="timer">
+                <div class="card-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3>Pomodoro Timer</h3>
+                <p>Focus with timed sessions</p>
+            </div>
+
+            <div class="feature-card" data-feature="goals">
+                <div class="card-icon">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <h3>Daily Goals</h3>
+                <p>Track your daily progress</p>
+            </div>
+
+            <div class="feature-card" data-feature="weather">
+                <div class="card-icon">
+                    <i class="fas fa-cloud-sun"></i>
+                </div>
+                <h3>Weather</h3>
+                <p>Current conditions</p>
+            </div>
+
+            <div class="feature-card" data-feature="quotes">
+                <div class="card-icon">
+                    <i class="fas fa-quote-right"></i>
+                </div>
+                <h3>Motivation</h3>
+                <p>Daily inspiration</p>
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="todo-section" class="feature-section" style="display: none;">
+        <div class="feature-container">
+            <button class="back-btn" data-feature="todo">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </button>
+            <h2><i class="fas fa-list-check"></i> Todo List</h2>
+            
+            <div class="todo-input-group">
+                <input type="text" id="todoInput" placeholder="Add a new task..." />
+                <button id="addTodoBtn" class="btn-primary">Add Task</button>
+            </div>
+
+            <div class="todo-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="active">Active</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+
+            <ul id="todoList" class="todo-list">
+                <!-- Tasks renderede -->
+            </ul>
+
+            <div class="todo-stats">
+                <span id="todoCount">0 tasks</span>
+                <button id="clearCompleted" class="btn-danger">Clear Completed</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="planner-section" class="feature-section" style="display: none;">
+        <div class="feature-container">
+            <button class="back-btn" data-feature="planner">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </button>
+            <h2><i class="fas fa-calendar-day"></i> Daily Planner</h2>
+            <p class="feature-subtitle">Plan your day hour by hour</p>
+            
+            <div id="plannerContainer" class="planner-container">
+                <!-- Time slotst -->
+            </div>
+        </div>
+    </div>
+
+    <div id="timer-section" class="feature-section" style="display: none;">
+        <div class="feature-container timer-container">
+            <button class="back-btn" data-feature="timer">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </button>
+            <h2><i class="fas fa-clock"></i> Pomodoro Timer</h2>
+            
+            <div class="timer-display">
+                <div class="timer-session-label" id="sessionLabel">Work Session</div>
+                <div class="timer-circle">
+                    <span class="timer-time" id="timerDisplay">25:00</span>
+                </div>
+                <div class="timer-controls">
+                    <button id="timerStartBtn" class="btn-primary">
+                        <i class="fas fa-play"></i> Start
+                    </button>
+                    <button id="timerPauseBtn" class="btn-secondary" disabled>
+                        <i class="fas fa-pause"></i> Pause
+                    </button>
+                    <button id="timerResetBtn" class="btn-danger">
+                        <i class="fas fa-undo"></i> Reset
+                    </button>
+                </div>
+                <div class="timer-settings">
+                    <label>
+                        Work (min):
+                        <input type="number" id="workDuration" value="25" min="1" max="60">
+                    </label>
+                    <label>
+                        Break (min):
+                        <input type="number" id="breakDuration" value="5" min="1" max="30">
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="goals-section" class="feature-section" style="display: none;">
+        <div class="feature-container">
+            <button class="back-btn" data-feature="goals">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </button>
+            <h2><i class="fas fa-bullseye"></i> Daily Goals</h2>
+            
+            <div class="goals-progress">
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="goalsProgressBar" style="width: 0%;"></div>
+                </div>
+                <span class="progress-text" id="goalsProgressText">0 / 0 completed</span>
+            </div>
+
+            <div class="goals-input-group">
+                <input type="text" id="goalInput" placeholder="Add a new goal..." />
+                <button id="addGoalBtn" class="btn-primary">Add Goal</button>
+            </div>
+
+            <ul id="goalsList" class="goals-list">
+                <!-- Goals will be rendered here -->
+            </ul>
+        </div>
+    </div>
+
+    <div id="weather-section" class="feature-section" style="display: none;">
+        <div class="feature-container">
+            <button class="back-btn" data-feature="weather">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </button>
+            <h2><i class="fas fa-cloud-sun"></i> Weather</h2>
+            
+            <div id="weatherContent" class="weather-content">
+                <div class="weather-loading">
+                    <i class="fas fa-spinner fa-spin"></i> Loading weather data...
+                </div>
+                <div class="weather-error" style="display: none;">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <p>Unable to load weather data. Please try again.</p>
+                    <button id="weatherRetryBtn" class="btn-primary">Retry</button>
+                </div>
+                <div class="weather-data" style="display: none;">
+                    <div class="weather-main">
+                        <div class="weather-icon" id="weatherIcon">
+                            <i class="fas fa-cloud-sun"></i>
+                        </div>
+                        <div class="weather-temp" id="weatherTemp">--°C</div>
+                        <div class="weather-condition" id="weatherCondition">--</div>
+                        <div class="weather-location" id="weatherLocation">--</div>
+                    </div>
+                    <div class="weather-details">
+                        <div class="weather-detail">
+                            <i class="fas fa-tint"></i>
+                            <span>Humidity: <span id="weatherHumidity">--%</span></span>
+                        </div>
+                        <div class="weather-detail">
+                            <i class="fas fa-wind"></i>
+                            <span>Wind: <span id="weatherWind">-- km/h</span></span>
+                        </div>
+                        <div class="weather-detail">
+                            <i class="fas fa-compress-alt"></i>
+                            <span>Pressure: <span id="weatherPressure">-- hPa</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="quotes-section" class="feature-section" style="display: none;">
+        <div class="feature-container quotes-container">
+            <button class="back-btn" data-feature="quotes">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </button>
+            <h2><i class="fas fa-quote-right"></i> Motivation</h2>
+            
+            <div class="quote-card">
+                <div class="quote-text" id="quoteText">
+                    <i class="fas fa-spinner fa-spin"></i> Loading inspiration...
+                </div>
+                <div class="quote-author" id="quoteAuthor">-</div>
+                <button id="newQuoteBtn" class="btn-primary">
+                    <i class="fas fa-sync"></i> New Quote
+                </button>
+            </div>
+        </div>
+    </div>
+
+ 
+    <script src="script.js"></script>
+</body>
+</html>
